@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>讓舊電腦跑起來｜Windows 11 換碟實作課</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143f37;background:#f9f7ef;font:17px/1.75 system-ui,"Microsoft JhengHei",sans-serif}main,header,footer{width:min(1120px,92%);margin:auto}header,.row,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #bfcac0}strong,b{font-weight:750}button,select{font:inherit;cursor:pointer;min-height:44px;color:inherit;border:1px solid #9daf9e;background:#fffef8;padding:8px 16px;border-radius:10px;font-size:16px;font-weight:650}button:hover,summary:hover{background:#e4f3e8}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e86a31;outline-offset:3px}button:disabled{opacity:.45;cursor:default}.solid,nav [aria-pressed=true]{background:#104f40;color:white;border-color:#104f40}.solid:hover{background:#076857}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:1px}.logo{background:#143f37;border-radius:10px;padding:8px;width:41px;height:41px}small,.k{font:bold 14px/1.6 ui-monospace,monospace;letter-spacing:1.4px;color:#226356}.k:before{content:'';display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:10px;background:#eb692e}
+.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;padding:42px 0 34px;gap:18px}.hero svg{display:block;width:100%}.art{background:radial-gradient(#bacfc3 1px,transparent 1.2px) 0 0/18px 18px}.hero h1{font-size:clamp(36px,4.6vw,62px);letter-spacing:-.04em;line-height:1.18;margin:15px 0}.hero h1 span{color:#18705e}.hero p{max-width:32em;color:#435e54;margin:0 0 21px}.actions{gap:8px}.actions .solid{padding:12px 22px}.actions button{padding:12px 18px}nav{border-block:1px solid #bfcac0;padding:12px 0;gap:6px}nav button{background:transparent;border-color:transparent;flex:1;padding:10px 3px}
+h2,h3,p{margin:0 0 14px}h2{font-size:clamp(24px,3vw,32px);line-height:1.4}h3{font-size:21px}section{padding:28px 0;animation:fade .25s both}section .row h2{margin:0}.grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(265px,1fr);gap:24px;margin-top:20px;align-items:start}details,article,aside,.paper{border:1px solid #c8d4c9;background:#fffef9;border-radius:16px;margin-bottom:13px}article,aside,.paper,.body{padding:24px}summary{list-style:none;cursor:pointer;padding:19px;display:flex;align-items:center;gap:14px;font-size:19px;font-weight:750;line-height:1.45;border-radius:15px}summary::-webkit-details-marker{display:none}summary:after{content:'＋';margin-left:auto}details[open] summary:after{content:'－'}details[open] summary{background:#e2f1e7;border-radius:15px 15px 0 0}.num{font:bold 16px monospace;color:#14614e}.body>:last-child,article>:last-child{margin-bottom:0}aside{background:#153f37;color:#fffef3}aside small{color:#abe0c7}aside label{display:flex;gap:10px;border-bottom:1px solid #ffffff36;padding:11px 0;font-size:16px;cursor:pointer}input{accent-color:#ed713c;min-width:19px;height:19px;margin:5px 0}progress{width:100%;height:12px;accent-color:#f3a36c}aside button{margin-top:18px;background:transparent;color:white}aside button:hover{color:#143f37}code,pre{font: .94em/1.75 Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#102f2c;color:#d9ffe7;padding:15px;border-radius:10px;margin:8px 0 16px}pre button{float:right;color:white;background:transparent;padding:2px 10px;font-size:14px;min-height:34px;margin-left:9px}pre button:hover{color:#123}li{margin-bottom:8px}ol,ul{padding-left:1.4em}.warn,.ok{background:#fff0dd;border-left:4px solid #ed7539;padding:14px 18px;margin:14px 0;color:#763508;border-radius:0 10px 10px 0}.ok{background:#e0f3e8;color:#144b3a;border-color:#26836a}.choices{display:grid;gap:10px;margin:14px 0}.choices button{text-align:left;padding:14px}.choices [aria-pressed=true]{border:2px solid #18705e;background:#e0f3e8}a{color:#095e52;text-underline-offset:4px}footer{padding:20px 0 40px;border-top:1px solid #bfcac0;font-size:15px}dialog{color:inherit;background:#f9f7ef;width:min(1024px,96vw);border:0;border-radius:20px;padding:clamp(18px,4vw,56px);font-size:clamp(19px,2.3vw,30px)}dialog::backdrop{background:#08251fe0}dialog h2{font-size:1.5em;margin:28px 0}dialog .row{margin:12px 0}dialog button{font-size:18px}.sub{color:#446458;font-size:15px}.case{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.case b{font-size:20px;display:block}.case article{padding:16px;margin:0}.case article:nth-child(2){background:#ffe8cf}#content{scroll-margin-top:8px} @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:800px){.grid,.hero{grid-template-columns:1fr}.hero{padding:26px 0 15px}.art{width:min(340px,88%);margin:auto}.case{grid-template-columns:1fr}.case article{padding:12px}.body,article,aside,.paper{padding:16px}header .actions button{font-size:14px;padding:6px 9px}header{gap:7px;padding:12px 0}.brand{font-size:16px}nav{display:grid;grid-template-columns:1fr 1fr}summary{padding:16px;font-size:18px}pre button{float:none;display:block;margin:0 0 8px auto}.hero p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+@media print{header,button,nav,dialog,.art,#lab,#quiz,#guide,#refs summary:after{display:none!important}#learn,#refs,details,.body,details::details-content{display:block!important;content-visibility:visible!important}body{font-size:11pt;color:#111;background:white}.hero,.grid{display:block;padding:0}.hero h1{font-size:22pt}.body,aside,article,section,summary{padding:6px}aside,pre,aside small{color:#111;background:white}pre,details,aside{break-inside:avoid}footer a:after{content:' ' attr(href);overflow-wrap:anywhere}footer{font-size:10pt}}
+</style></head><body>
+<header><div class="brand"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#eff8dc" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M6 9l3 2-3 2m5 0h6M12 18v4m-6 0h12"/></svg>老師的電腦實作室</div><div class="actions"><button id="sound" aria-pressed="false">音效關</button><button id="print">列印講義</button></div></header>
+<main><div class="hero"><div><div class="k">WINDOWS 11　/　實作課 01</div><h1>讓舊電腦跑起來<br><span>HDD 換 SSD</span></h1><p>換碟後，熟悉的桌面出現了。接回舊硬碟，卻只剩藍色修復畫面。跟著這台四碟桌機，從辨認硬碟一路練到修復開機。</p><div class="actions"><button class="solid" id="teach">▷　投影授課</button><button id="practice">練習選硬碟 ↘</button></div></div><div class="art" role="img" aria-label="從機械硬碟搬到 M.2 NVMe 固態硬碟"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" fill="none" stroke="#143f37" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+ <defs>
+  <linearGradient id="hwSteel" x2=".8" y2=".9">
+   <stop stop-color="#fffef5"/><stop offset=".37" stop-color="#b8ded0"/><stop offset=".56" stop-color="#edfbef"/><stop offset="1" stop-color="#7fbaa7"/>
+  </linearGradient>
+  <linearGradient id="hwMirror" x1=".12" y1=".1" x2=".84" y2=".92">
+   <stop stop-color="#79b9af"/><stop offset=".23" stop-color="#effbf2"/><stop offset=".39" stop-color="#b0e0ce"/><stop offset=".65" stop-color="#fffdf2"/><stop offset="1" stop-color="#68ac9f"/>
+  </linearGradient>
+  <g id="hwBolt">
+   <circle r="4.4" fill="#ffffed" stroke-width="1.5"/><path d="M-2 0H2M0-2V2" stroke-width="1.1"/>
+  </g>
+  <rect id="hwDeck" width="156" height="216" rx="11"/>
+  <path id="hwPCB" d="M0 5Q0 0 5 0H221V6H240V59H221V65H240V78H221V84H5Q0 84 0 79V52A10 10 0 0 0 0 32Z"/>
+  <g id="hwChip">
+   <rect x="0" y="4" width="46" height="54" rx="3" fill="#0c302e"/>
+   <rect width="46" height="54" rx="3" fill="#254d46"/>
+   <path d="M2 50V4Q2 2 5 2H42" stroke="#6ca293" stroke-width="1.5"/>
+   <path d="M7 12H29M7 17H19" stroke="#80afa1" stroke-width="2.2"/>
+   <circle cx="39" cy="46" r="2" fill="#d7e9cc" stroke="none"/>
+  </g>
+  <g id="hwCap" stroke-width="1">
+   <rect width="9" height="4" rx=".6" fill="#ffde8c"/><path d="M2 0V4M7 0V4"/>
+  </g>
+ </defs>
+ <!-- Cast shadows and drive chassis -->
+ <g transform="matrix(.92 .43 -.62 .48 147 83)">
+  <use href="#hwDeck" x="32" y="39" fill="#17473d" opacity=".13" stroke="none"/>
+  <use href="#hwDeck" x="17" y="25" fill="#153c36" stroke-width="3"/>
+  <use href="#hwDeck" x="13" y="19" fill="#39655b"/>
+  <use href="#hwDeck" x="6" y="9" fill="#83b5a3"/>
+  <use href="#hwDeck" fill="url(#hwSteel)" stroke-width="3"/>
+  <path d="M7 180V72Q7 9 78 9T149 72V183Q149 205 124 205H28Q7 205 7 180Z" fill="#569787"/>
+  <circle cx="78" cy="78" r="69" fill="#21554d"/>
+  <g stroke="#8bc5b4" stroke-width="1.3">
+   <circle cx="78" cy="78" r="60"/><circle cx="78" cy="78" r="54"/>
+   <circle cx="78" cy="78" r="27"/>
+  </g>
+  <circle cx="78" cy="78" r="19" fill="url(#hwSteel)"/>
+  <circle cx="78" cy="78" r="9" fill="#f79247"/>
+  <g transform="translate(14 189)">
+   <path d="M0 0V-45Q2-56 17-51Q41-45 53-22L36 8H7Q0 8 0 0Z" fill="#264b45"/>
+   <path d="M7-33Q23-36 42-17L31-4H7Z" fill="#ff9742"/>
+   <path d="M15-33V-5M21-31V-5M27-28V-5M33-24V-8" stroke-width="1.5"/>
+  </g>
+  <path d="M110 157H139V182H119V194H96V183H109Z" fill="#94c5b5"/>
+  <path d="M114 168H133M114 174H133"/>
+  <use href="#hwBolt" x="10" y="10"/><use href="#hwBolt" x="146" y="10"/>
+  <use href="#hwBolt" x="10" y="206"/><use href="#hwBolt" x="146" y="206"/>
+  <path d="M26 219H108L117 232H35Z" fill="#0f332f"/>
+  <path d="M37 225H52M63 225H105" stroke="#f7b951" stroke-width="4"/>
+  <path d="M159 34L168 47M159 176L168 189" stroke="#a4cbbb" stroke-width="4"/>
+ </g>
+ <!-- Raised platter and actuator -->
+ <path d="M97 115V151M244 114V149M170 71V103M170 159V193" stroke-dasharray="3 5" stroke-width="1.5"/>
+ <g transform="matrix(.92 .43 -.62 .48 170 114)">
+  <circle r="68" cy="5" cx="3" fill="#699e90" stroke-width="2.8"/>
+  <circle r="68" fill="url(#hwMirror)" stroke-width="2.6"/>
+  <path d="M0 0L-65-10A66 66 0 0 1-41-51ZM0 0L65 10A66 66 0 0 1 41 51Z" fill="#fffef4" opacity=".65" stroke="none"/>
+  <path d="M0 0L-8-65L6-65ZM0 0L8 65L-6 65Z" fill="#fefef5" opacity=".74" stroke="none"/>
+  <g stroke-width="1.1" stroke="#468d7e" opacity=".72">
+   <circle r="62"/><circle r="59"/><circle r="50"/><circle r="33"/><circle r="29"/>
+  </g>
+  <circle r="22" fill="#528b7e"/><circle r="18" cx="-2" cy="-3" fill="url(#hwSteel)"/>
+  <circle r="9" cx="-2" cy="-3" fill="#fa9147"/>
+  <g fill="#285348" stroke="none">
+   <circle cx="-2" cy="-16" r="2"/><circle cx="-2" cy="10" r="2"/><circle cx="-15" cy="-3" r="2"/><circle cx="11" cy="-3" r="2"/>
+  </g>
+ </g>
+ <path d="M62 166L81 147L106 164L79 186Z" fill="#de7840"/>
+ <path d="M76 171L104 141L151 132L154 139L113 154L96 181Z" fill="#518e80"/>
+ <path d="M74 165L100 136L154 129L156 135L110 148L94 176Z" fill="#f8fae7"/>
+ <path d="M92 158L104 141L128 138L107 145Z" fill="#3c7569" stroke-width="1.4"/>
+ <path d="M148 129L160 127L163 133L151 137Z" fill="#ff9244"/>
+ <ellipse cx="84" cy="171" rx="16" ry="10" fill="#387568"/>
+ <ellipse cx="84" cy="166" rx="16" ry="10" fill="url(#hwSteel)"/>
+ <ellipse cx="84" cy="165" rx="7" ry="4.5" fill="#ff9844"/>
+ <!-- Transfer arrow -->
+ <path d="M251 79Q316 13 399 68L409 52L424 108L365 105L380 91Q322 42 251 79Z" fill="#ff9146" stroke-width="2.6"/>
+ <path d="M281 60Q331 34 392 73" stroke="#ffdfac" stroke-width="3.6"/>
+ <path d="M257 95Q308 69 345 80M286 99Q306 91 322 94" stroke="#4c9481" stroke-dasharray="4 7"/>
+ <!-- NVMe board with gold edge connector -->
+ <g transform="matrix(.87 -.43 .62 .52 239 226)">
+  <use href="#hwPCB" x="-14" y="28" fill="#164b3e" opacity=".14" stroke="none"/>
+  <use href="#hwPCB" x="-4" y="6" fill="#195044" stroke-width="3"/>
+  <use href="#hwPCB" fill="#42b88d" stroke-width="3"/>
+  <path d="M3 52A11 11 0 0 0 3 32" stroke="#ffd273" stroke-width="5"/>
+  <g stroke="#abe7b9" stroke-width="1.5">
+   <path d="M9 21H52L67 6H107L119 18H149M9 25H55L70 10H105L117 22H146M8 60H58L71 73H127L139 61H169M8 64H56L69 77H129L141 65H171"/>
+   <path d="M175 9H201L213 21H222M175 13H199L211 25H222M175 17H197L209 29H222M175 72H199L213 58H222M175 68H197L211 54H222M175 64H195L209 50H222"/>
+  </g>
+  <path d="M220 7H239V58H220ZM220 66H239V77H220Z" fill="#ffd076" stroke-width="1.2"/>
+  <path d="M220 7V58M220 66V77" stroke="#795422" stroke-width="3" stroke-dasharray="1 4" stroke-linecap="butt"/>
+  <path d="M229 7V58M229 66V77" stroke="#996735" stroke-width="17" stroke-dasharray=".95 4.05" stroke-linecap="butt"/>
+  <g transform="translate(-3 3)">
+   <use href="#hwChip" x="25" y="9"/><use href="#hwChip" x="79" y="9"/>
+   <use href="#hwChip" x="152" y="9"/>
+  </g>
+  <g transform="translate(129 17)">
+   <use href="#hwCap"/><use href="#hwCap" y="7"/><use href="#hwCap" y="14"/>
+   <use href="#hwCap" y="31"/><use href="#hwCap" y="38"/><use href="#hwCap" y="45"/>
+  </g>
+  <use href="#hwCap" x="201" y="34"/><use href="#hwCap" x="201" y="41"/>
+  <path d="M26 74H39M46 74H56M150 74H184" stroke="#e4facf" stroke-width="3"/>
+  <circle cx="12" cy="11" r="3" fill="#ffd883" stroke-width="1.2"/>
+  <circle cx="12" cy="74" r="3" fill="#ffd883" stroke-width="1.2"/>
+ </g>
+ <path d="M77 76L65 65M92 66L88 51M66 93L50 88M464 223L477 233M475 208L491 211M449 235L454 249" stroke="#ec813f" stroke-width="3"/>
+</svg></div></div>
+<div id="content"><nav aria-label="教材單元"><button data-id="learn" aria-pressed="true">實作手冊</button><button data-id="lab">選碟模擬</button><button data-id="guide">開機故障排查</button><button data-id="quiz">課後快問快答</button></nav>
+<section id="learn"><div class="row"><h2>從備份到四碟上線</h2><button id="expand">展開全部</button></div>
+<div class="grid"><div>
+<details open><summary><span class="num">01</span>兩顆 WD 長得一樣，哪顆是 C 槽？</summary><div class="body">
+<p>這台桌機原有三顆 1 TB 機械硬碟，其中兩顆 WD 連型號都相同。新裝的 1 TB NVMe SSD 在 Windows 裡起初叫 E 槽。要搬走的是整套 Windows，先找出它住在哪一顆硬碟。</p>
+<b>在原電腦用系統管理員 PowerShell 查詢</b>
+<pre data-read>Get-Partition -DriveLetter C | Get-Disk | Format-List Number,FriendlyName,SerialNumber,BusType,Size,PartitionStyle,IsBoot,IsSystem
+Get-PhysicalDisk | Format-Table FriendlyName,MediaType,BusType,HealthStatus
+manage-bde -status C:</pre>
+<p>把 C 槽所在硬碟的型號、容量和序號末碼私下記好。SATA 是連接介面，HDD 與 SSD 都可能使用它。看 MediaType 分辨媒體，並查主機板是否支援 NVMe 開機。</p>
+<p>本例的舊碟是 GPT，IsBoot 與 IsSystem 同為 True，表示正在執行的 Windows 和啟動它的系統分割區都在同一顆碟。若分居兩碟，請先找資訊人員盤點開機配置。</p>
+<div class="warn">先另外備份重要檔案並試開。若 BitLocker 有加密，先備妥可用的復原金鑰，確認工具支援再動手。「保護關閉」仍可能有加密。別把金鑰放上投影幕。</div>
+<button data-go="lab">試著分辨兩顆 WD →</button></div></details>
+<details><summary><span class="num">02</span>準備兩種 USB，核對容量</summary><div class="body">
+<p>這次舊碟約 931.5 GiB，新碟約 953.9 GiB，適合整碟克隆。即使都標 1 TB，實際可用磁區也可能不同。這份教學只示範目標碟不小於來源碟、邏輯磁區大小相同的情況。</p>
+<ol><li>從頁尾下載 Clonezilla Live 穩定版，選 amd64 與 ISO。在 Rufus 選對隨身碟，載入 ISO。使用 UEFI 相容設定，若可選則用 GPT、FAT32。確認裝置後才開始。</li><li>建議另備一支至少 8 GB 的空白 USB，用微軟 Windows 11 媒體建立工具製作。F1 一直回到同一頁時，就靠這支進入修復環境。</li><li>兩支都貼標籤。製作會清除所選 USB，先移除備份碟。若只用一支，改製成 Windows USB 會覆蓋再生龍。</li></ol>
+<p>確認有設備管理授權。完整關機、拔電後才拆裝，依原廠手冊防靜電。先拍下接線位置，暫時斷開無關資料碟，保留舊系統碟與新 SSD。</p></div></details>
+<details><summary><span class="num">03</span>用再生龍搬移整顆系統碟</summary><div class="body">
+<p>以本例 Acer 桌機為例，開機按 F12 選 UEFI USB。其他品牌請依原廠選單。選 Clonezilla live、繁體中文、預設鍵盤、Start Clonezilla。</p>
+<ol><li>選 <code>device-device → Beginner → disk_to_local_disk</code>。若詢問命名方式，可選 Linux 核心裝置名稱。</li><li>來源選舊 HDD，目的選可清空的新 NVMe。用型號、容量與序號核對兩次。Linux 裝置名稱會變，不能照抄本例編號。</li><li>本例使用 <code>-k0</code> 沿用來源分割表，完成後選 <code>poweroff</code>。較大 SSD 末端剩下約 22 GiB 未配置，保留即可。</li><li>覆寫警告列出的必須是新 SSD。若已有一套相同分割區，先確認是否已經跑完。確認備份與方向後才同意，等所有分割區完成並檢查錯誤訊息。</li></ol>
+<div class="warn">目的碟會被覆寫。遇到讀取錯誤、磁碟身分不明、容量不足或曾經跑過一輪，先停。別用強制選項跳過警告。</div></div></details>
+<details><summary><span class="num">04</span>拔掉舊系統碟，驗證 SSD 能獨立啟動</summary><div class="body">
+<p>克隆後兩碟的識別資訊可能相同。本例一開始把兩顆都接著，Windows 仍從 HDD 執行，SSD 顯示離線。別急著強制上線。</p>
+<p>關機斷電，拔掉克隆 USB 並暫時斷開舊系統碟。保留 UEFI 設定，從 SSD 的 Windows Boot Manager 開機。進桌面後在 PowerShell 執行：</p>
+<pre data-read>Get-Partition -DriveLetter C | Get-Disk | Format-List FriendlyName,BusType,IsBoot,IsSystem,IsOffline</pre>
+<p>核對型號是新 SSD，BusType 是 NVMe，IsBoot、IsSystem 都是 True，IsOffline 是 False。再重開一次，抽查文件、桌面、教學軟體與備份。此時仍保留舊碟。</p>
+<button data-go="guide">進不了桌面？從症狀排查 →</button></div></details>
+<details><summary><span class="num">05</span>藍色修復畫面一直重來，怎麼辦？</summary><div class="body">
+<p>這台電腦接回舊碟後曾黑屏，後來出現 <code>0xc000000e</code>。清掉舊碟的分割區也沒解決。BIOS 看得到 NVMe，清單卻只剩裝置名稱。這些線索還不能確定故障原因。</p>
+<p>保持舊碟斷開。先試「疑難排解 → 進階選項 → 啟動修復」。若 F1 循環，從 UEFI 模式的 Windows 11 USB 開機，選「修復您的電腦」。無法修復時，再到進階選項的命令提示字元，或在安裝畫面按 Shift＋F10。</p>
+<b>第一步　唯讀盤點</b><pre data-read>diskpart
+list disk
+list volume</pre>
+<p>本例磁碟 2 是 953 GB 的 SSD。依你的清單在 DiskPart 逐行輸入下列命令，將 N 換成本次編號。若不確定，先停。</p>
+<pre>select disk N
+detail disk
+list partition
+exit</pre>
+<p>確認 Windows 與標為「系統」的 EFI 在同一 SSD。本例為 200 MB FAT32；另一個 1 GB FAT32 是 OEM。不要只憑 FAT32 或容量選擇。若多個內接 EFI、讀取異常、SSD 消失或磁碟被鎖定，先停止寫入並尋求協助。</p>
+<b>第二步　確認 Windows 位置</b>
+<p>本次 C 槽是 99 GB 的資料區，E 槽才是 929 GB 的 Windows。下列 E 只適用於這一次的修復環境。離開 DiskPart 後再查。</p>
+<pre>dir E:\Windows\System32\winload.efi
+dir E:\Windows\System32\Config\SYSTEM</pre>
+<p>兩個檔案都應存在。注意是 System32。若找不到，先核對拼字與代號，不要猜。</p>
+<div class="warn"><b>第三步　會寫入開機設定</b><br>下行只記錄本例。須先完成備份、確認以 UEFI 啟動、Windows 路徑正確、唯一適用的內接 EFI 在目標 SSD，且有權修復該設備。請勿盲目照打。</div>
+<pre>bcdboot E:\Windows</pre>
+<p>本例讓 BCDBoot 自動尋找系統分割區，以便建立韌體項目。指定 /s 時不會建立該 NVRAM 項目。遇到說明畫面代表指令未正確執行；遇到警告請記錄全文，別反覆寫入。</p>
+<pre data-read>bcdedit /enum firmware</pre>
+<p>這次出現卸載設定存放區的警告，同時回報開機檔案建立成功。查到 Windows Boot Manager 後，在修復環境用 <code>wpeutil shutdown</code> 關機，拔 USB，測試正常開機。若仍失敗，記下錯誤碼、保留資料，交由資訊人員檢查。</p></div></details>
+<details><summary><span class="num">06</span>舊硬碟改成資料碟，四顆一起驗收</summary><div class="body">
+<p>在檔案總管格式化舊 C 槽，只會處理選取的磁碟區。EFI、修復與 OEM 可能仍在。這次舊碟在另一台電腦以外接盒整理成一個 NTFS 資料區，開機故障則是在重建引導後才排除。</p>
+<div class="warn">整碟清除是另一次不可逆操作。DiskPart 的 clean 會移除分割資訊，clean all 另會逐磁區寫零。兩者都無法修復 SSD 的開機設定。若尚未確認獨立備份、原碟序號與資料擁有人同意，保留舊碟離線。</div>
+<p>待 SSD 多次開機正常，確認不再需要舊系統後，才由管理人員在另一台電腦核對實體標籤、外接介面、容量與磁碟區，重建 GPT 資料碟。關機斷電後接回，若曾停用該連接埠才重新啟用。別更改 SATA 模式。</p>
+<pre data-read>Get-Disk | Format-Table Number,FriendlyName,BusType,IsBoot,IsSystem,IsOffline -AutoSize</pre>
+<p class="ok">本例最後四顆磁碟的 IsOffline 全為 False，只有 NVMe 的 IsBoot 與 IsSystem 同為 True。再拔掉 USB 正常冷開機、開啟檔案，確認資料碟代號與捷徑。硬碟編號改變屬正常現象。</p></div></details>
+</div>
+<div><aside><small>實作前後</small><h3>我的檢核表　<span id="count"></span></h3><progress max="6" value="0" aria-label="檢核進度"></progress><div id="checks"></div><button id="reset">重設勾選</button><p id="saved" style="font-size:14px;margin-top:10px">僅在這個瀏覽器記錄勾選。</p></aside>
+<article><small>案例結果</small><h3>哪一刻算成功？</h3>看到 SSD、找到開機項目、進入桌面，是三次不同的檢查。最後還要核對四顆磁碟的狀態。</article></div></div></section>
+<section id="lab" style="display:none"><h2>哪一顆要搬？哪一顆會被覆寫？</h2>
+<p>演練情境｜盤點表上 C 槽的序號末碼為 <b>甲 17</b>，新 SSD 是 <b>丙 42</b>。選好來源和目的後，檢查方向。以下全是模擬資料，網頁不會讀寫硬碟。</p>
+<div class="paper"><div class="row"><label>來源碟 <select id="src"></select></label><b>→</b><label>目的碟 <select id="dst"></select></label></div><p id="direction" class="ok"></p><button class="solid" id="test">核對複製方向</button> <button id="again">重新選擇</button><div id="feedback" role="status"></div></div></section>
+<section id="guide" style="display:none"><h2>卡在哪一個畫面？</h2><p>選擇最接近的症狀。若有異音、讀取錯誤或資料未備份，先停止寫入。</p><div class="grid"><div id="symptoms" class="choices"></div><article id="advice" aria-live="polite"></article></div></section>
+<section id="quiz" style="display:none"><div class="row"><h2>用這台桌機複習</h2><button id="restart">從頭作答</button></div><article id="question" aria-live="polite"></article></section>
+</div>
+<details id="refs"><summary>工具下載與官方參考資料</summary><div class="body"><ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://clonezilla.org/downloads.php">Clonezilla Live 下載 ↗</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://clonezilla.org/fine-print-live-doc.php?path=clonezilla-live/doc/03_Disk_to_disk_clone">Clonezilla 整碟克隆與首次開機 ↗</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://rufus.ie/zh_TW/">Rufus 開機隨身碟 ↗</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.microsoft.com/zh-tw/software-download/windows11">Windows 11 安裝媒體 ↗</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://support.microsoft.com/zh-tw/windows/security/encryption/back-up-your-bitlocker-recovery-key">備份 BitLocker 修復金鑰 ↗</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://support.microsoft.com/en-us/windows/experience/startup-boot/startup-repair">Windows 啟動修復 ↗</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di?view=windows-11">BCDBoot 與 UEFI 韌體登錄 ↗</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/bcdedit--enum">BCDEdit 韌體清單 ↗</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/clean">DiskPart 清除範圍 ↗</a></li></ul></div></details>
+</main><footer class="row">教師研習教材　·　Windows 11 / UEFI / GPT　·　v1.0<button id="save">下載離線版 ↓</button></footer>
+<dialog id="deck" aria-label="投影授課"><div class="row"><small id="page"></small><button id="closeDeck">關閉 ✕</button></div><h2 id="topic"></h2><p id="note"></p><div class="warn" id="ask"></div><div class="ok" id="answer"></div><div class="row"><button id="prev">← 上一頁</button><button id="reveal">看答案</button><button id="next" class="solid">下一頁 →</button></div><div class="sub">鍵盤 ← → 翻頁，Esc 離開。先讓同事說明理由，再揭曉答案。</div></dialog>
+<script>
+'use strict';
+// 單檔離線版保留初始結構，避免匯出個人練習狀態
+const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q)),original='<!doctype html>\n'+document.documentElement.outerHTML;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([original],{type:'text/html;charset=utf-8'}));a.download='SSD-Lab.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+let ctx,enabled=false;
+$('sound').onclick=()=>{enabled=!enabled;$('sound').textContent=enabled?'音效開':'音效關';$('sound').setAttribute('aria-pressed',enabled)};
+document.addEventListener('click',e=>{if(enabled&&e.target.closest('button'))try{ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=600;g.gain.value=.04;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.08);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.09)}catch{}});
+function show(id){all('nav button').forEach(b=>{let on=b.dataset.id===id;b.setAttribute('aria-pressed',on);$(b.dataset.id).style.display=on?'block':'none'});$('content').scrollIntoView()}
+all('nav button,[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.id||b.dataset.go));$('practice').onclick=()=>show('lab');
+const chapters=all('#learn details');
+$('expand').onclick=()=>{let open=!chapters.every(d=>d.open);chapters.forEach(d=>d.open=open)};
+chapters.forEach(d=>d.ontoggle=()=>$('expand').textContent=chapters.every(a=>a.open)?'收合全部':'展開全部');
+let before;window.onbeforeprint=()=>{before=all('details').map(d=>d.open);all('details').forEach(d=>d.open=true)};window.onafterprint=()=>all('details').forEach((d,i)=>d.open=before[i]);$('print').onclick=()=>window.print();
+all('pre[data-read]').forEach(p=>{const cmd=p.textContent,b=document.createElement('button');p.textContent='';const c=document.createElement('code');c.textContent=cmd;p.append(b,c);b.textContent='複製查詢';b.onclick=async()=>{try{await navigator.clipboard.writeText(cmd);b.textContent='已複製'}catch{let r=document.createRange();r.selectNodeContents(c);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='請手動複製'}setTimeout(()=>b.textContent='複製查詢',2300)}});
+// 本機檢核，不收集識別資訊
+const key='ssd-lab-checks-v1',list=['備份已試開，金鑰已確認','記下來源與目標的實體序號','核對覆寫方向和備援 USB','拔掉舊碟，SSD 可獨立開機','文件與常用軟體確認正常','接回資料碟後可正常冷開機'];
+let old='';try{old=localStorage.getItem(key)||''}catch{}
+$('checks').innerHTML=list.map((s,i)=>'<label><input type="checkbox" '+(old[i]==='1'?'checked':'')+'>'+s+'</label>').join('');
+function check(){let bits=all('#checks input').map(c=>+c.checked),n=bits.reduce((a,b)=>a+b,0);$('count').textContent=n+'/6';document.querySelector('progress').value=n;try{localStorage.setItem(key,bits.join(''))}catch{$('saved').textContent='目前只保留本次操作。'}}
+$('checks').onchange=check;$('reset').onclick=()=>{all('#checks input').forEach(c=>c.checked=false);check()};check();
+// 模擬裝置僅為教材
+const drives=['請選擇','WD HDD・931.5 GiB・乙 03','NVMe・953.9 GiB・丙 42','WD HDD・931.5 GiB・甲 17','USB・29 GiB・丁 08'];
+function direction(){$('direction').textContent=drives[$('src').selectedIndex]+' → '+drives[$('dst').selectedIndex];$('feedback').textContent=''}
+for(let id of ['src','dst']){drives.forEach(t=>$(id).add(new Option(t)));$(id).onchange=direction}direction();
+$('again').onclick=()=>{$('src').selectedIndex=$('dst').selectedIndex=0;direction()};
+$('test').onclick=()=>{let a=$('src').selectedIndex,b=$('dst').selectedIndex,pass=a===3&&b===2;$('feedback').innerHTML='<p class="'+(pass?'ok':'warn')+'">'+(!a||!b?'請選齊兩顆硬碟。':a===b?'來源和目的相同，請停下。':b===3?'方向危險！甲 17 是原系統碟，會蓋掉 Windows。':a!==3?'請核對 C 槽末碼。甲 17 才是來源。':!pass?'目標會被覆寫，請找出丙 42。':'方向正確！甲 17 → 丙 42。實作時還要確認備份與目的碟可清空。')+'</p>'};
+const cases=[
+['完全黑屏，沒看到廠牌標誌','先查電源和螢幕輸入源。確認沒有韌體更新進行，關機斷電後還原上一次能啟動的接線。這時還無法判定 Windows 的問題。',0],
+['BIOS 找不到新 SSD','先查儲存裝置清單與插槽相容性。若連型號都讀不到，先查硬體，請勿切換 AHCI 或重建開機設定。',1],
+['SSD 離線或又從 HDD 啟動','先別強制上線。關機斷電後隔離舊系統碟，拔除 USB，確認 SSD 能否獨立啟動。',3],
+['0xc000000e 或 F1 一直繞回','這表示開機所需裝置無法存取，原因尚未確定。這次即使停用舊 HDD 仍報錯。改從 Windows USB 進入修復環境，重新辨識代號。',4],
+['看到 SSD，沒有 Windows Boot Manager','先看 UEFI 開機清單與硬碟優先順序。只看到 SSD 型號，無法證明引導正常。保持原本磁碟模式，從 Windows USB 檢查。',4],
+['開機成功，準備接回舊碟','先核對開機旗標、備份和應用程式。若仍有兩套克隆系統，請先隔離舊碟。已整理為資料碟後再接回驗收。',5]];
+function diagnose(i){let [title,msg,n]=cases[i];all('#symptoms button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('advice').innerHTML='<small>下一步</small><h3>'+title+'</h3><p>'+msg+'</p><button class="solid">查看手冊 0'+(n+1)+' →</button>';$('advice').querySelector('button').onclick=()=>{show('learn');chapters[n].open=true;chapters[n].scrollIntoView()}}
+cases.forEach(([s],i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>diagnose(i);$('symptoms').append(b)});diagnose(3);
+
+// 同一組情境可用於投影討論及個人練習
+const cards=[
+['誰才是原本的 C 槽？','兩顆 WD 的型號、容量相同，換到 Clonezilla 後，磁碟名稱也變了。','應該憑哪個線索決定來源？',['永遠選第一顆 WD','用 C 槽查到的序號，再比對型號、容量','容量一樣就都可以'],1,'編號會變，先在 Windows 抄下來源序號，再與實體標籤交叉核對。辨識不清就先停。'],
+['搬走整套 Windows','舊 HDD 有 200 MB 的 EFI 與 929 GB 的 Windows 分割區。目的碟是可以清空的新 SSD。','哪個方向正確？',['舊 HDD 整碟 → 新 SSD','新 SSD → 舊 HDD','只複製 Windows 資料夾'],0,'目的碟會被覆寫。UEFI 需要 EFI 中的開機檔案，本例以整碟克隆一併搬移。'],
+['第一次進入桌面','新舊碟同時連接時，Windows 可能仍從舊硬碟執行。','哪個證據最可靠？',['感覺比以前快','桌布跟昨天一樣','斷開舊碟仍能啟動，NVMe 兩個開機旗標皆為 True'],2,'關機斷電後隔離舊碟測試，再核對 C 槽的型號、IsBoot 和 IsSystem。'],
+['藍色畫面上的 0xc000000e','接回舊碟後 F1 陷入循環。從 USB 啟動後，C 是 99 GB 的 DATA，E 是 929 GB。','寫入修復指令前，應該怎麼做？',['固定使用 C 槽','核對同碟 EFI 並確認 E 槽有 winload.efi 和 SYSTEM','清空全部 FAT32 分割區'],1,'本例 Windows 在 E 槽。進入修復環境後代號可能改變，EFI 與 OEM 也可能都是 FAT32。'],
+['開機檔案建立成功了嗎？','BCDBoot 同時顯示警告與成功訊息，韌體清單也再次出現 Windows Boot Manager。','下一步如何驗收？',['拔掉 USB 測試正常開機，再核對磁碟','直接清除舊 HDD','只看成功訊息就結案'],0,'韌體清單只能確認項目存在。要實際進入 Windows、試開檔案、再確認接回資料碟後仍能冷開機。'],
+['四顆硬碟一起上線','舊碟整理成資料碟後，原來的 SSD 從磁碟 2 變成磁碟 3。','哪一種結果符合本例目標？',['四顆 IsBoot 都為 True','只要看到四個代號','四顆皆上線，只有 NVMe 的 IsBoot 和 IsSystem 為 True'],2,'編號變了沒關係。依型號與旗標辨認系統碟，再測試不用 F12 也能啟動。']];
+let slide=0;
+function render(){let c=cards[slide];$('page').textContent='投影授課　0'+(slide+1)+' / 06';$('topic').textContent=c[0];$('note').textContent=c[1];$('ask').textContent=c[2];$('answer').textContent=c[3][c[4]]+'。'+c[5];$('answer').style.display='none';$('reveal').textContent='看答案';$('prev').disabled=!slide;$('next').textContent=slide===5?'結束授課':'下一頁 →';$('deck').scrollTop=0}
+$('teach').onclick=()=>{slide=0;render();$('deck').showModal()};$('closeDeck').onclick=()=>$('deck').close();
+$('prev').onclick=()=>{if(slide){slide--;render()}};$('next').onclick=()=>{if(slide===5)$('deck').close();else{slide++;render()}};
+$('reveal').onclick=()=>{let on=$('answer').style.display==='none';$('answer').style.display=on?'block':'none';$('reveal').textContent=on?'收起答案':'看答案'};
+$('deck').onkeydown=e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+let q=0,miss=[];
+function ask(){let box=$('question');if(q===6){box.innerHTML='<h3>答對 '+(6-miss.length)+' / 6 題</h3><p>'+(miss.length?'建議複習：'+miss.map(i=>cards[i][0]).join('、'):'全部答對！試著向同事解釋為什麼修復時要重新確認代號。')+'</p><button>回到實作手冊</button>';box.querySelector('button').onclick=()=>show('learn');return}
+let c=cards[q];box.innerHTML='<small>第 '+(q+1)+' 題 / 共 6 題</small><p>'+c[1]+'</p><h3>'+c[2]+'</h3><div class="choices"></div><div id="result"></div>';
+c[3].forEach((v,i)=>{let b=document.createElement('button');b.textContent='ABC'[i]+'　'+v;box.querySelector('.choices').append(b);b.onclick=()=>{let yes=i===c[4];if(!yes)miss.push(q);all('#question .choices button').forEach((a,j)=>{a.disabled=true;if(j===c[4])a.style.cssText='opacity:1;background:#e0f3e8'});$('result').innerHTML='<p class="'+(yes?'ok':'warn')+'">'+(yes?'答對了！':'正解是 '+ 'ABC'[c[4]]+'。')+c[5]+'</p><button class="solid">'+(q===5?'看結果':'下一題 →')+'</button>';let next=$('result').querySelector('button');next.onclick=()=>{q++;ask();box.scrollIntoView()};next.focus({preventScroll:true})}})}
+$('restart').onclick=()=>{q=0;miss=[];ask()};ask();
+</script></body></html>
